@@ -26,6 +26,45 @@ button{cursor:pointer}
 .strip{background:var(--red);color:#fff;font-size:14px}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;min-height:38px;padding-block:4px}
 .nkb{display:inline-block;background:var(--blk);color:var(--yel);border-radius:6px;padding:1px 8px;margin-inline-start:6px;font-weight:700}
+.sitems{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.sit{display:inline-flex;gap:6px;align-items:center;color:#fff;text-decoration:none}.sit svg{width:18px;height:18px;flex:none}
+a.sit:hover{text-decoration:underline}
+.catrow button{display:flex;flex-direction:column;align-items:center;gap:3px;padding-block:7px 5px!important}
+.ci{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.layout{display:grid;grid-template-columns:minmax(0,1fr)}
+.side{display:none}
+@media(min-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 310px}
+.side{display:flex;flex-direction:column;position:sticky;top:var(--hh,130px);height:calc(100vh - var(--hh,130px));background:var(--bg);border-inline-start:1px solid var(--line);box-shadow:0 0 18px rgba(0,0,0,.08)}}
+.sh{background:var(--blk);color:var(--yel);padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.sh svg{width:24px;height:24px}.sh .cnt{margin-inline-start:auto}
+.sl{flex:1;overflow-y:auto;padding:4px 12px}
+.si{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);border-radius:8px}
+.si img{width:56px;height:56px;border-radius:10px;object-fit:cover;grid-row:span 2}
+.si .nm{font-weight:600;font-size:14px;line-height:1.25}
+.si .pr{font-weight:800;color:var(--red);white-space:nowrap;font-size:14px}
+.si .ctl{grid-column:2/4;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.si .step button{width:30px;height:32px;font-size:17px}.si .step output{min-width:50px;font-size:13px}
+.si.new{animation:pop 1s}
+@keyframes pop{0%{background:var(--yel)}100%{background:transparent}}
+.sf{border-top:2px solid var(--line);padding:12px 14px;display:grid;gap:8px;font-size:14px}
+.sf .row{display:flex;justify-content:space-between}.sf .row b{font-size:18px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.bar.ok i{background:#25a244}
+.se{flex:1;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;color:var(--mute);padding:24px}
+.se svg{width:84px;height:84px;color:var(--line)}
+.side .go{margin-top:2px}
+.tgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px}
+@media(max-width:900px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:none;border:0;padding:0;display:grid;gap:8px;text-align:center;font-weight:600;font-size:15px;color:var(--ink);line-height:1.2}
+.ti{display:block;aspect-ratio:1;border-radius:18px;overflow:hidden;position:relative;background:#222}
+.ti img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.tile:hover .ti img{transform:scale(1.07)}
+.ti.deal::after{content:"%";position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,rgba(215,25,32,.85),rgba(215,25,32,.35));color:var(--yel);font-size:64px;font-weight:800;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+.tile[aria-pressed=true] .ti{outline:3px solid var(--red);outline-offset:3px}
+.tiles{padding-bottom:0}
+.line{grid-template-columns:48px minmax(0,1fr) auto!important}.lt{width:48px;height:48px;border-radius:8px;object-fit:cover;grid-row:span 2}
+.line .lc{grid-column:2/-1!important}
+@media(max-width:600px){.sit.s2{display:none}.tgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}.tile{font-size:13px}}
 .langs{display:flex;gap:4px}
 .langs button{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:6px;padding:2px 10px;min-height:30px}
 .langs button[aria-pressed=true]{background:#fff;color:var(--red);font-weight:700}
@@ -155,7 +194,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </head>
 <body>
 <div class="strip"><div class="wrap">
-  <span><span data-t="strip"></span> <b class="nkb" data-t="nk"></b></span>
+  <span class="sitems"><span class="sit"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><span data-t="s1"></span></span><span class="sit s2"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></svg><span data-t="s2"></span></span><a class="sit" href="https://wa.me/972508691112" target="_blank" rel="noopener noreferrer"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 8.5c0 3 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2.3-1.7-2.7-2.7l.8-1-1-2z"/></svg><span dir="ltr">050-8691112</span></a><b class="nkb" data-t="nk"></b></span>
   <div class="langs" role="group" aria-label="Language">
     <button data-lang="he">עב</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
   </div>
@@ -174,6 +213,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </div>
 <nav class="cats" aria-label="categories"><div class="wrap catrow" id="cats"></div></nav>
 </header>
+<div class="layout"><div class="content">
 <div class="subnav"><div class="wrap" id="subnav"></div></div>
 
 <section class="hero" id="top"><img class="hbg" src="img/banner.jpg" alt="" aria-hidden="true"><div class="wrap">
@@ -190,10 +230,15 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div><i>🔒︎</i><span data-t="tr3"></span></div>
 </div></div>
 
+<section class="band tiles"><div class="wrap"><div class="sec-h"><h2 data-t="catsT"></h2></div><div class="tgrid" id="tiles"></div></div></section>
+
 <main class="band" id="shop"><div class="wrap">
   <div class="sec-h"><h2 id="secTitle"></h2><span class="note" data-t="sample"></span></div>
   <div class="grid" id="grid"></div>
 </div></main>
+</div>
+<aside class="side" id="side" aria-label="cart"></aside>
+</div>
 
 <footer><div class="wrap">
   <nav id="fnav"></nav>
@@ -239,7 +284,7 @@ tabLogin:'כניסה',tabReg:'הרשמה',loginGo:'התחברות',regGo:'הרש
 proto:'אב-טיפוס: ההתחברות וההרשמה יחוברו לשרת מאובטח בשלב הבא. שום פרט לא נשמר.',lockout:'יותר מדי ניסיונות. נסו שוב בעוד דקה.',
 send:'שליחה',sent:'תודה! ההודעה נקלטה (אב-טיפוס – לא נשלחה בפועל).',ph:'התוכן של עמוד זה יוזן בשלב הבא, יחד עם פרטי העסק.',
 termsP:'תקנון האתר',privacy:'מדיניות פרטיות',access:'הצהרת נגישות',secure:'תשלום מאובטח באמצעות Hyp • SSL',brand:'המעדנייה עולם הטעמים',
-cookie:'האתר משתמש בעוגיות חיוניות בלבד, לתפעול העגלה. פרטים במדיניות הפרטיות.',gotIt:'הבנתי',added:'נוסף לעגלה ✓',remove:'הסרה',aBig:'הגדלת טקסט',aHc:'ניגודיות גבוהה',shopAddr:'דרך ארץ 57, חריש',pickAt:'כתובת לאיסוף',hrs:'שעות הפתיחה יעודכנו בקרוב',nk:'המוצרים אינם כשרים',ageT:'אישור גיל',ageQ:'מכירת משקאות אלכוהוליים מותרת מגיל 18 בלבד. האם את/ה מעל גיל 18?',ageYes:'כן, אני מעל גיל 18',ageNo:'לא',ageDenied:'לא ניתן להציג את מוצרי האלכוהול. אפשר להמשיך לקנות בשאר הקטגוריות.',age18:'אני מאשר/ת שאני מעל גיל 18',ageErr:'יש לאשר גיל 18 ומעלה',
+cookie:'האתר משתמש בעוגיות חיוניות בלבד, לתפעול העגלה. פרטים במדיניות הפרטיות.',gotIt:'הבנתי',added:'נוסף לעגלה ✓',remove:'הסרה',aBig:'הגדלת טקסט',aHc:'ניגודיות גבוהה',s1:'משלוחים עד הבית בחריש',s2:'איסוף עצמי – דרך ארץ 57',catsT:'קטגוריות',checkout:'לקופה',sideEmpty:'הוסיפו מוצרים והם יופיעו כאן',more:'עוד {x} למינימום משלוח',minOk:'הגעת למינימום למשלוח ✓',shopAddr:'דרך ארץ 57, חריש',pickAt:'כתובת לאיסוף',hrs:'שעות הפתיחה יעודכנו בקרוב',nk:'המוצרים אינם כשרים',ageT:'אישור גיל',ageQ:'מכירת משקאות אלכוהוליים מותרת מגיל 18 בלבד. האם את/ה מעל גיל 18?',ageYes:'כן, אני מעל גיל 18',ageNo:'לא',ageDenied:'לא ניתן להציג את מוצרי האלכוהול. אפשר להמשיך לקנות בשאר הקטגוריות.',age18:'אני מאשר/ת שאני מעל גיל 18',ageErr:'יש לאשר גיל 18 ומעלה',
 waHello:'שלום, אני רוצה להזמין:',waTotal:'סה״כ משוער',waName:'שם',waPhone:'טלפון',waNotes:'הערות'},
 ru:{strip:'Доставка на дом • Самовывоз • Заказ в WhatsApp',search:'Поиск товара...',login:'Вход / Регистрация',cart:'Моя корзина',
 deals:'Акции',meat:'Мясо, птица',deli:'Колбасы',cheese:'Сыры',fish:'Рыба',dairy:'Молочное',bakery:'Выпечка',ready:'Готовая еда',pantry:'Бакалея',sweets:'Сладости',drinks:'Алкоголь',frozen:'Заморозка',all:'Все товары',
@@ -262,7 +307,7 @@ tabLogin:'Вход',tabReg:'Регистрация',loginGo:'Войти',regGo:'
 proto:'Прототип: вход и регистрация будут подключены к защищённому серверу на следующем этапе. Данные не сохраняются.',lockout:'Слишком много попыток. Попробуйте через минуту.',
 send:'Отправить',sent:'Спасибо! Сообщение принято (прототип — не отправлено на самом деле).',ph:'Содержание этой страницы будет добавлено на следующем этапе вместе с данными магазина.',
 termsP:'Правила сайта',privacy:'Политика конфиденциальности',access:'Заявление о доступности',secure:'Безопасная оплата через Hyp • SSL',brand:'Деликатесы «Мир вкусов»',
-cookie:'Сайт использует только необходимые cookie для работы корзины. Подробнее — в политике конфиденциальности.',gotIt:'Понятно',added:'Добавлено в корзину ✓',remove:'Удалить',aBig:'Крупный текст',aHc:'Высокий контраст',shopAddr:'ул. Дерех Эрец 57, Хариш',pickAt:'Адрес самовывоза',hrs:'Часы работы скоро появятся',nk:'Продукция некошерная',ageT:'Подтверждение возраста',ageQ:'Продажа алкоголя разрешена только с 18 лет. Вам исполнилось 18?',ageYes:'Да, мне есть 18',ageNo:'Нет',ageDenied:'Алкогольные товары недоступны. Вы можете продолжить покупки в других категориях.',age18:'Подтверждаю, что мне исполнилось 18 лет',ageErr:'Необходимо подтвердить возраст 18+',
+cookie:'Сайт использует только необходимые cookie для работы корзины. Подробнее — в политике конфиденциальности.',gotIt:'Понятно',added:'Добавлено в корзину ✓',remove:'Удалить',aBig:'Крупный текст',aHc:'Высокий контраст',s1:'Доставка по Харишу',s2:'Самовывоз — Дерех Эрец 57',catsT:'Категории',checkout:'Оформить заказ',sideEmpty:'Добавьте товары — они появятся здесь',more:'Ещё {x} до минимума для доставки',minOk:'Минимум для доставки достигнут ✓',shopAddr:'ул. Дерех Эрец 57, Хариш',pickAt:'Адрес самовывоза',hrs:'Часы работы скоро появятся',nk:'Продукция некошерная',ageT:'Подтверждение возраста',ageQ:'Продажа алкоголя разрешена только с 18 лет. Вам исполнилось 18?',ageYes:'Да, мне есть 18',ageNo:'Нет',ageDenied:'Алкогольные товары недоступны. Вы можете продолжить покупки в других категориях.',age18:'Подтверждаю, что мне исполнилось 18 лет',ageErr:'Необходимо подтвердить возраст 18+',
 waHello:'Здравствуйте, хочу заказать:',waTotal:'Итого примерно',waName:'Имя',waPhone:'Телефон',waNotes:'Комментарий'},
 en:{strip:'Home delivery • Store pickup • Order on WhatsApp',search:'Search products...',login:'Log in / Sign up',cart:'My cart',
 deals:'Deals',meat:'Meat & poultry',deli:'Sausages & deli',cheese:'Cheeses',fish:'Fish & seafood',dairy:'Dairy & eggs',bakery:'Bakery',ready:'Ready meals',pantry:'Pantry',sweets:'Sweets & snacks',drinks:'Wine & spirits',frozen:'Frozen',all:'All products',
@@ -285,7 +330,7 @@ tabLogin:'Log in',tabReg:'Sign up',loginGo:'Log in',regGo:'Sign up',forgot:'Forg
 proto:'Prototype: log in and sign up will connect to a secure server in the next stage. Nothing is stored.',lockout:'Too many attempts. Try again in a minute.',
 send:'Send',sent:'Thanks! Message received (prototype — not actually sent).',ph:'This page\'s content will be added in the next stage, with the business details.',
 termsP:'Terms of use',privacy:'Privacy policy',access:'Accessibility statement',secure:'Secure payment by Hyp • SSL',brand:'World of Flavors Deli',
-cookie:'This site uses only essential cookies to run the cart. Details in the privacy policy.',gotIt:'Got it',added:'Added to cart ✓',remove:'Remove',aBig:'Larger text',aHc:'High contrast',shopAddr:'57 Derech Eretz St., Harish',pickAt:'Pickup address',hrs:'Opening hours coming soon',nk:'Products are not kosher',ageT:'Age check',ageQ:'Alcohol is sold only to customers aged 18 and over. Are you 18 or older?',ageYes:'Yes, I am 18 or older',ageNo:'No',ageDenied:'Alcohol products can\'t be shown. You can keep shopping in the other categories.',age18:'I confirm I am 18 or older',ageErr:'Please confirm you are 18 or older',
+cookie:'This site uses only essential cookies to run the cart. Details in the privacy policy.',gotIt:'Got it',added:'Added to cart ✓',remove:'Remove',aBig:'Larger text',aHc:'High contrast',s1:'Home delivery in Harish',s2:'Pickup — 57 Derech Eretz',catsT:'Categories',checkout:'Checkout',sideEmpty:'Add products and they will show up here',more:'{x} more to reach the delivery minimum',minOk:'Delivery minimum reached ✓',shopAddr:'57 Derech Eretz St., Harish',pickAt:'Pickup address',hrs:'Opening hours coming soon',nk:'Products are not kosher',ageT:'Age check',ageQ:'Alcohol is sold only to customers aged 18 and over. Are you 18 or older?',ageYes:'Yes, I am 18 or older',ageNo:'No',ageDenied:'Alcohol products can\'t be shown. You can keep shopping in the other categories.',age18:'I confirm I am 18 or older',ageErr:'Please confirm you are 18 or older',
 waHello:'Hello, I\'d like to order:',waTotal:'Estimated total',waName:'Name',waPhone:'Phone',waNotes:'Notes'}
 };
 const P=[
@@ -293,6 +338,7 @@ const P=[
  {id:'pastrami',cat:'deli',modes:['w'],kg:119,name:{he:'פסטרמה מעושנת פרוסה',ru:'Копчёная пастрома, нарезка',en:'Smoked sliced pastrami'},desc:{he:'נפרסת דק לפי הזמנה',ru:'Тонкая нарезка под заказ',en:'Thinly sliced to order'}},
  {id:'kabanos',cat:'deli',modes:['u','w'],unit:24.90,kg:99,name:{he:'קבנוס מעושן',ru:'Кабаносы копчёные',en:'Smoked kabanos'},desc:{he:'מארז של כ-200 גרם, או לפי משקל',ru:'Упаковка ок. 200 г или на вес',en:'Pack of about 200 g, or by weight'}}
 ];
+const ICO={"all": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "deals": "<path d=\"M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "meat": "<path d=\"M15.5 4.5c3 1.2 5 4.3 4.3 7.6-.8 3.7-4.6 6.3-8.6 6.9-3.5.5-6.7-1.1-7.6-3.8-.7-2.1.4-3.6 2.3-4.6 1.8-.9 2.6-2.4 3.3-4.1 1.2-2.7 3.8-3.2 6.3-2z\"/><circle cx=\"14\" cy=\"10.5\" r=\"2\"/>", "deli": "<rect x=\"3\" y=\"9\" width=\"18\" height=\"6.5\" rx=\"3.25\" transform=\"rotate(-18 12 12)\"/><path d=\"M8 9.3l1 3.6M12 8l1 3.6\"/>", "cheese": "<path d=\"M3 18v-7l13-6 5 6v7z\"/><path d=\"M3 11h18\"/><circle cx=\"8\" cy=\"14.5\" r=\"1\"/><circle cx=\"14\" cy=\"15\" r=\"1.3\"/>", "fish": "<path d=\"M6 12c2.5-3.5 6-5.5 9-5.5s5.5 2.5 6.5 5.5c-1 3-3.5 5.5-6.5 5.5S8.5 15.5 6 12z\"/><path d=\"M6 12 2.5 8.5v7z\"/><circle cx=\"17\" cy=\"11\" r=\".8\"/>", "dairy": "<path d=\"M7 9l2-5h6l2 5v12H7z\"/><path d=\"M7 9h10M10 13h4\"/>", "bakery": "<path d=\"M4 11a4 4 0 0 1 2-7.5h12a4 4 0 0 1 2 7.5V20H4z\"/><path d=\"M9 7.5l-1 3M13 7.5l-1 3M17 7.5l-1 3\"/>", "ready": "<path d=\"M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z\"/><path d=\"M2 11h20M9 3.5c-1 1.5 1 2.5 0 4M14 3.5c-1 1.5 1 2.5 0 4\"/>", "pantry": "<rect x=\"6\" y=\"8\" width=\"12\" height=\"13\" rx=\"2\"/><path d=\"M7 3.5h10V8H7zM9 13h6\"/>", "sweets": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M8.5 10 4 7v10l4.5-3M15.5 10 20 7v10l-4.5-3\"/>", "drinks": "<path d=\"M7 2.5h3v4.5c1.5 1 2 2.5 2 4V21H5V11c0-1.5.5-3 2-4z\"/><path d=\"M15.5 9h5l-.5 3.5a2 2 0 0 1-4 0zM18 15v5M16.5 20.5h3\"/>", "frozen": "<path d=\"M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6\"/><path d=\"M9.5 4.5 12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2\"/>"};
 const CATS=['deals','meat','deli','cheese','fish','dairy','bakery','ready','pantry','sweets','drinks','frozen'];
 const INFO=['areas','store','club','about','contact'];
 const AREAS=[{id:'a1',fee:20,n:{he:'חריש',ru:'Хариш',en:'Harish'}}];
@@ -314,7 +360,8 @@ const fee=()=>method==='del'?(AREAS.find(a=>a.id===area)||AREAS[0]).fee:0;
 const save=()=>store.set('owt-cart',JSON.stringify(cart));
 
 function renderNav(){
- $('#cats').innerHTML=['all',...CATS].map(c=>`<button data-cat="${c}" class="${c==='deals'?'deal':''}" aria-pressed="${c===cat}">${esc(t(c))}</button>`).join('');
+ $('#cats').innerHTML=['all',...CATS].map(c=>`<button data-cat="${c}" class="${c==='deals'?'deal':''}" aria-pressed="${c===cat}"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true">${ICO[c]}</svg><span>${esc(t(c))}</span></button>`).join('');
+ $('#tiles').innerHTML=CATS.map(c=>`<button class="tile" data-cat="${c}" aria-pressed="${c===cat}"><span class="ti ${c==='deals'?'deal':''}"><img src="img/cat-${c}.jpg" alt="" loading="lazy" width="300" height="300"></span><span>${esc(t(c))}</span></button>`).join('');
  $('#subnav').innerHTML=INFO.map(k=>`<button data-info="${k}">${esc(t(k))}</button>`).join('');
  $('#fnav').innerHTML=['termsP','privacy','access','contact'].map(k=>`<button data-info="${k}">${esc(t(k))}</button>`).join('');
 }
@@ -333,11 +380,24 @@ function renderGrid(){
   <button class="add" data-act="add" data-id="${p.id}">${esc(t('add'))}</button></div></div></article>`}).join('');
 }
 function slots(){return[t('today')+' 16:00–19:00',t('tomorrow')+' 09:00–12:00',t('tomorrow')+' 16:00–19:00']}
+let lastAdded='';
+const BASKET='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-1.6 10.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8z"/><path d="M8 9l3-6M16 9l-3-6M9 13v4M15 13v4M12 13v4"/></svg>';
+function renderSide(){
+ const el=$('#side');if(!el)return;
+ const head=`<div class="sh">${BASKET}<span>${esc(t('cart'))}</span><span class="cnt">${cart.length}</span></div>`;
+ if(!cart.length){el.innerHTML=head+`<div class="se">${BASKET}<b>${esc(t('cartEmpty'))}</b><span>${esc(t('sideEmpty'))}</span></div>`;return}
+ const s=sub(),pct=Math.min(100,s/MIN_DELIVERY*100),ok=s>=MIN_DELIVERY;
+ el.innerHTML=head+`<div class="sl">${cart.map((l,i)=>{const p=prod(l.id);return `<div class="si ${l.id+l.mode===lastAdded?'new':''}"><img src="img/${p.id}.jpg" alt=""><span class="nm">${esc(p.name[lang])}</span><span class="pr">${money(linePrice(l))}</span>
+ <div class="ctl"><div class="step"><button data-c="dec" data-i="${i}" aria-label="-">−</button><output>${esc(amtLabel(l.mode,l.amt))}</output><button data-c="inc" data-i="${i}" aria-label="+">+</button></div><button class="rm" data-c="rm" data-i="${i}">${esc(t('remove'))}</button></div></div>`}).join('')}</div>
+ <div class="sf"><div class="bar ${ok?'ok':''}"><i style="width:${pct.toFixed(0)}%"></i></div><span class="note">${esc(ok?t('minOk'):t('more').replace('{x}',money(MIN_DELIVERY-s)))}</span>
+ <div class="row"><span>${esc(t('subtotal'))}</span><b>${money(s)}</b></div><button class="go" data-c="checkout">${esc(t('checkout'))}</button></div>`;
+ lastAdded='';
+}
 function renderCart(){
- $('#cnt').textContent=cart.length;
+ $('#cnt').textContent=cart.length;renderSide();
  const b=$('#dBody');
  if(!cart.length){b.innerHTML=`<div class="empty">${esc(t('cartEmpty'))}</div>`;return}
- const lines=cart.map((l,i)=>{const p=prod(l.id);return `<div class="line"><b>${esc(p.name[lang])}</b><span class="lp">${money(linePrice(l))}</span>
+ const lines=cart.map((l,i)=>{const p=prod(l.id);return `<div class="line"><img class="lt" src="img/${p.id}.jpg" alt=""><b>${esc(p.name[lang])}</b><span class="lp">${money(linePrice(l))}</span>
   <div class="lc"><div class="step"><button data-c="dec" data-i="${i}" aria-label="-">−</button><output>${esc(amtLabel(l.mode,l.amt))}</output><button data-c="inc" data-i="${i}" aria-label="+">+</button></div>
   <button class="rm" data-c="rm" data-i="${i}">${esc(t('remove'))}</button>${l.mode==='w'?`<span class="note">${esc(t('wNote'))}</span>`:''}</div></div>`}).join('');
  const f=fee(),s=sub();
@@ -451,7 +511,7 @@ let ageOk=store.get('owt-age','')==='1';
 function ageView(){const w=document.createElement('div');w.className='dlgb';const p=document.createElement('p');p.textContent=t('ageQ');const y=document.createElement('button');y.className='go';y.textContent=t('ageYes');const n=document.createElement('button');n.className='link';n.textContent=t('ageNo');const r=document.createElement('p');r.className='note';
  y.onclick=()=>{ageOk=true;store.set('owt-age','1');try{dlg.close()}catch(e){dlg.removeAttribute('open')}cat='drinks';renderNav();renderGrid();$('#shop').scrollIntoView({behavior:'smooth'})};
  n.onclick=()=>{r.textContent=t('ageDenied');y.disabled=true};w.append(p,y,n,r);return w}
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;if(b.dataset.cat==='drinks'&&!ageOk){openDlg(t('ageT'),ageView());return}cat=b.dataset.cat;renderNav();renderGrid();$('#shop').scrollIntoView({behavior:'smooth'})});
+const onCat=e=>{const b=e.target.closest('[data-cat]');if(!b)return;if(b.dataset.cat==='drinks'&&!ageOk){openDlg(t('ageT'),ageView());return}cat=b.dataset.cat;renderNav();renderGrid();$('#shop').scrollIntoView({behavior:'smooth'})};$('#cats').addEventListener('click',onCat);$('#tiles').addEventListener('click',onCat);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(b)openDlg(t(b.dataset.info),infoView(b.dataset.info))});
 $('#q').addEventListener('input',e=>{q=e.target.value.slice(0,60);renderGrid()});
 $('#sform').addEventListener('submit',e=>{e.preventDefault();$('#shop').scrollIntoView({behavior:'smooth'})});
@@ -460,10 +520,10 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
  if(b.dataset.act==='mode'){s.mode=b.dataset.m;s.amt=s.mode==='u'?1:200}
  else if(b.dataset.act==='inc')s.amt=Math.min(s.mode==='u'?50:5000,s.amt+(s.mode==='u'?1:100));
  else if(b.dataset.act==='dec')s.amt=Math.max(s.mode==='u'?1:100,s.amt-(s.mode==='u'?1:100));
- else if(b.dataset.act==='add'){const ex=cart.find(l=>l.id===p.id&&l.mode===s.mode);if(ex)ex.amt=Math.min(s.mode==='u'?50:5000,ex.amt+s.amt);else cart.push({id:p.id,mode:s.mode,amt:s.amt});save();renderCart();toast(t('added'))}
+ else if(b.dataset.act==='add'){const ex=cart.find(l=>l.id===p.id&&l.mode===s.mode);if(ex)ex.amt=Math.min(s.mode==='u'?50:5000,ex.amt+s.amt);else cart.push({id:p.id,mode:s.mode,amt:s.amt});lastAdded=p.id+s.mode;save();renderCart();toast(t('added'))}
  renderGrid()});
-$('#dBody').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const l=cart[+b.dataset.i];if(!l)return;const st=l.mode==='u'?1:100,mn=st,mx=l.mode==='u'?50:5000;
- if(b.dataset.c==='inc')l.amt=Math.min(mx,l.amt+st);else if(b.dataset.c==='dec')l.amt=Math.max(mn,l.amt-st);else cart.splice(+b.dataset.i,1);save();renderCart()});
+const onCartClick=e=>{const b=e.target.closest('[data-c]');if(!b)return;if(b.dataset.c==='checkout'){openCart(true);return}const l=cart[+b.dataset.i];if(!l)return;const st=l.mode==='u'?1:100,mn=st,mx=l.mode==='u'?50:5000;
+ if(b.dataset.c==='inc')l.amt=Math.min(mx,l.amt+st);else if(b.dataset.c==='dec')l.amt=Math.max(mn,l.amt-st);else cart.splice(+b.dataset.i,1);save();renderCart()};$('#dBody').addEventListener('click',onCartClick);$('#side').addEventListener('click',onCartClick);
 $('#dBody').addEventListener('change',e=>{if(e.target.name==='m'){method=e.target.value;renderCart()}else if(e.target.id==='ar'){area=e.target.value;renderCart()}else if(e.target.id==='sl')slot=+e.target.value});
 $('#dBody').addEventListener('submit',e=>{if(e.target.id==='co')checkout(e)});
 $('#cartBtn').onclick=()=>openCart(true);$('#dClose').onclick=()=>openCart(false);$('#shade').onclick=()=>openCart(false);
@@ -475,7 +535,9 @@ $('#a11yp').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if
 if(store.get('owt-ck','')!=='1')$('#cookie').hidden=false;
 $('#ckOk').onclick=()=>{store.set('owt-ck','1');$('#cookie').hidden=true};
 $('#yr').textContent=new Date().getFullYear();
-applyLang();
+const setHH=()=>document.documentElement.style.setProperty('--hh',$('header.main').offsetHeight+'px');
+addEventListener('resize',setHH);
+applyLang();setHH();addEventListener('load',setHH);
 }
 </script>
 </body>
