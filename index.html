@@ -65,6 +65,19 @@ a.sit:hover{text-decoration:underline}
 .line{grid-template-columns:48px minmax(0,1fr) auto!important}.lt{width:48px;height:48px;border-radius:8px;object-fit:cover;grid-row:span 2}
 .line .lc{grid-column:2/-1!important}
 @media(max-width:600px){.sit.s2{display:none}.tgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}.tile{font-size:13px}}
+.nyband{background:linear-gradient(90deg,#0d3b24,#14532d,#0d3b24);color:#ffe27a;display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 12px;font-size:14px;font-weight:700;text-align:center}
+.nyband svg{width:20px;height:20px;flex:none}
+.kick{display:inline-flex;gap:8px;align-items:center;background:rgba(255,210,0,.14);border:1px solid rgba(255,210,0,.55);color:var(--yel);border-radius:999px;padding:5px 14px;font-weight:700;margin-bottom:14px}
+.kick svg{width:18px;height:18px}
+.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.cats{position:relative}
+.cats::before{content:"";position:absolute;inset-inline:0;bottom:2px;height:2px;background:repeating-linear-gradient(90deg,#3a1d0d 0 10px,transparent 10px 12px);opacity:.5;pointer-events:none}
+.cats::after{content:"";position:absolute;inset-inline:0;bottom:-5px;height:12px;pointer-events:none;z-index:3;
+background:radial-gradient(circle,#ffd200 0 3.5px,transparent 4.5px) 0 0/56px 12px repeat-x,radial-gradient(circle,#3ddc84 0 3.5px,transparent 4.5px) 14px 0/56px 12px repeat-x,radial-gradient(circle,#4fc3f7 0 3.5px,transparent 4.5px) 28px 0/56px 12px repeat-x,radial-gradient(circle,#fff 0 3.5px,transparent 4.5px) 42px 0/56px 12px repeat-x;
+animation:tw 1.4s steps(2,jump-none) infinite}
+@keyframes tw{0%{filter:brightness(1.15) drop-shadow(0 0 3px rgba(255,230,120,.9))}100%{filter:brightness(.6)}}
+@media(prefers-reduced-motion:reduce){.cats::after{animation:none}}
+@media(max-width:600px){.nyband{font-size:12.5px}}
 .langs{display:flex;gap:4px}
 .langs button{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:6px;padding:2px 10px;min-height:30px}
 .langs button[aria-pressed=true]{background:#fff;color:var(--red);font-weight:700}
@@ -92,9 +105,9 @@ nav.cats{background:var(--red2)}
 .hero{background:var(--blk);color:#fff;position:relative;overflow:hidden;border-bottom:4px solid var(--red)}
 .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
 [dir=ltr] .hbg{transform:scaleX(-1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.85) 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,0) 65%)}
-[dir=ltr] .hero::after{background:linear-gradient(to right,rgba(0,0,0,.85) 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,0) 65%)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(340px,38vw,480px);align-items:center;padding-block:40px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.6) 0%,rgba(0,0,0,.3) 40%,rgba(0,0,0,0) 62%)}
+[dir=ltr] .hero::after{background:linear-gradient(to right,rgba(0,0,0,.6) 0%,rgba(0,0,0,.3) 40%,rgba(0,0,0,0) 62%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(340px,38vw,480px);align-items:center;padding-block:40px}
 .hero .wrap>div{grid-column:1}
 .hero h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:0 0 12px;color:var(--yel);font-weight:800;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .hero p{font-size:18px;margin:0 0 22px;max-width:30em;color:#f2f2f2;text-shadow:0 1px 8px rgba(0,0,0,.7)}
@@ -193,6 +206,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </style>
 </head>
 <body>
+<div class="nyband"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 5h-2l4 5h-2.5l4.5 6H5l4.5-6H7l4-5H9z" fill="#2e9e5b"/><rect x="10.8" y="18" width="2.4" height="3.5" fill="#8a5a2b"/><circle cx="12" cy="2.6" r="1.4" fill="#ffd200"/><circle cx="10" cy="10" r=".9" fill="#ffd200"/><circle cx="14" cy="14" r=".9" fill="#fff"/><circle cx="9" cy="15.5" r=".9" fill="#d71920"/></svg><span data-t="nyBand"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5 12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg></div>
 <div class="strip"><div class="wrap">
   <span class="sitems"><span class="sit"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><span data-t="s1"></span></span><span class="sit s2"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></svg><span data-t="s2"></span></span><a class="sit" href="https://wa.me/972508691112" target="_blank" rel="noopener noreferrer"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 8.5c0 3 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2.3-1.7-2.7-2.7l.8-1-1-2z"/></svg><span dir="ltr">050-8691112</span></a><b class="nkb" data-t="nk"></b></span>
   <div class="langs" role="group" aria-label="Language">
@@ -216,8 +230,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <div class="layout"><div class="content">
 <div class="subnav"><div class="wrap" id="subnav"></div></div>
 
-<section class="hero" id="top"><img class="hbg" src="img/banner.jpg" alt="" aria-hidden="true"><div class="wrap">
+<section class="hero" id="top"><img class="hbg" src="img/banner-ny.jpg" alt="" aria-hidden="true"><canvas class="snow" id="snow" aria-hidden="true"></canvas><div class="wrap">
   <div>
+    <span class="kick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5 12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg><span data-t="nyK"></span></span>
     <h1 data-t="heroT"></h1>
     <p data-t="heroP"></p>
     <button class="cta" id="ctaBtn" data-t="heroCta"></button>
@@ -266,9 +281,9 @@ const T={
 he:{strip:'משלוחים עד הבית • איסוף עצמי • הזמנה בוואטסאפ',search:'חיפוש מוצר...',login:'התחברות / הרשמה',cart:'העגלה שלי',
 deals:'מבצעים',meat:'בשר ועוף',deli:'נקניקים ומעדנייה',cheese:'גבינות',fish:'דגים ופירות ים',dairy:'חלב וביצים',bakery:'מאפים',ready:'אוכל מוכן',pantry:'מזווה ושימורים',sweets:'ממתקים וחטיפים',drinks:'יין ואלכוהול',frozen:'קפואים',all:'כל המוצרים',
 areas:'אזורי משלוח',store:'החנות שלנו',club:'מועדון לקוחות',about:'אודות',contact:'צור קשר',
-heroT:'המעדנייה עולם הטעמים',heroP:'נקניקים, בשרים וגבינות – טרי ואיכותי, עד הבית או באיסוף עצמי.',heroCta:'לכל המוצרים',
+heroT:'חוגגים נובי גוד עם עולם הטעמים',heroP:'כל מה שצריך לשולחן החג – נקניקים, מעדנים, גבינות ועוד. הזמינו מראש למשלוח או לאיסוף עצמי.',heroCta:'לקניות לחג',nyK:'נובי גוד שמח!',nyBand:'נובי גוד שמח! הזמנות לשולחן החג – מומלץ להזמין מראש',
 tr1:'טרי ואיכותי',tr2:'משלוח, איסוף או וואטסאפ',tr3:'תשלום מאובטח',
-picks:'המומלצים שלנו',sample:'מוצרים ומחירים לדוגמה – יוחלפו במוצרים האמיתיים',
+picks:'מומלצים לשולחן החג',sample:'מוצרים ומחירים לדוגמה – יוחלפו במוצרים האמיתיים',
 perUnit:'ליחידה',per100:'ל-100 גרם',perKg:'לק״ג',byUnit:'ביחידות',byWeight:'לפי משקל',add:'הוספה לעגלה',
 wNote:'המחיר הסופי נקבע לפי שקילה בפועל',g:'גרם',u:'יח׳',emptyCat:'המוצרים בקטגוריה הזו יעלו בקרוב',noRes:'לא נמצאו מוצרים',
 cartEmpty:'העגלה ריקה',subtotal:'סכום ביניים',dFee:'דמי משלוח',total:'סה״כ משוער',how:'איך לקבל את ההזמנה?',
@@ -289,9 +304,9 @@ waHello:'שלום, אני רוצה להזמין:',waTotal:'סה״כ משוער',
 ru:{strip:'Доставка на дом • Самовывоз • Заказ в WhatsApp',search:'Поиск товара...',login:'Вход / Регистрация',cart:'Моя корзина',
 deals:'Акции',meat:'Мясо, птица',deli:'Колбасы',cheese:'Сыры',fish:'Рыба',dairy:'Молочное',bakery:'Выпечка',ready:'Готовая еда',pantry:'Бакалея',sweets:'Сладости',drinks:'Алкоголь',frozen:'Заморозка',all:'Все товары',
 areas:'Зоны доставки',store:'Наш магазин',club:'Клуб покупателей',about:'О нас',contact:'Контакты',
-heroT:'Деликатесы «Мир вкусов»',heroP:'Колбасы, мясо и сыры — свежо и качественно, с доставкой домой или самовывозом.',heroCta:'Все товары',
+heroT:'Встречаем Новый год с «Миром вкусов»',heroP:'Всё для праздничного стола — колбасы, деликатесы, сыры и не только. Закажите заранее с доставкой или самовывозом.',heroCta:'К праздничным покупкам',nyK:'С Новым годом!',nyBand:'С Новым годом! Заказы к праздничному столу — оформляйте заранее',
 tr1:'Свежо и качественно',tr2:'Доставка, самовывоз или WhatsApp',tr3:'Безопасная оплата',
-picks:'Наш выбор',sample:'Примерные товары и цены — будут заменены настоящими',
+picks:'Для праздничного стола',sample:'Примерные товары и цены — будут заменены настоящими',
 perUnit:'за шт.',per100:'за 100 г',perKg:'за кг',byUnit:'Поштучно',byWeight:'На вес',add:'В корзину',
 wNote:'Итоговая цена — по фактическому весу',g:'г',u:'шт.',emptyCat:'Товары в этой категории скоро появятся',noRes:'Ничего не найдено',
 cartEmpty:'Корзина пуста',subtotal:'Промежуточный итог',dFee:'Доставка',total:'Итого (примерно)',how:'Как получить заказ?',
@@ -312,9 +327,9 @@ waHello:'Здравствуйте, хочу заказать:',waTotal:'Итог
 en:{strip:'Home delivery • Store pickup • Order on WhatsApp',search:'Search products...',login:'Log in / Sign up',cart:'My cart',
 deals:'Deals',meat:'Meat & poultry',deli:'Sausages & deli',cheese:'Cheeses',fish:'Fish & seafood',dairy:'Dairy & eggs',bakery:'Bakery',ready:'Ready meals',pantry:'Pantry',sweets:'Sweets & snacks',drinks:'Wine & spirits',frozen:'Frozen',all:'All products',
 areas:'Delivery areas',store:'Our store',club:'Loyalty club',about:'About',contact:'Contact',
-heroT:'World of Flavors Deli',heroP:'Sausages, meats and cheeses — fresh and high quality, delivered or ready for pickup.',heroCta:'Shop all',
+heroT:'Celebrate Novy God with World of Flavors',heroP:'Everything for the holiday table — sausages, deli, cheeses and more. Order ahead for delivery or pickup.',heroCta:'Shop for the holiday',nyK:'Happy Novy God!',nyBand:'Happy Novy God! Holiday table orders — order ahead',
 tr1:'Fresh, high quality',tr2:'Delivery, pickup or WhatsApp',tr3:'Secure payment',
-picks:'Our picks',sample:'Sample products and prices — to be replaced with the real ones',
+picks:'For the holiday table',sample:'Sample products and prices — to be replaced with the real ones',
 perUnit:'each',per100:'per 100 g',perKg:'per kg',byUnit:'By unit',byWeight:'By weight',add:'Add to cart',
 wNote:'Final price is set by actual weight',g:'g',u:'pcs',emptyCat:'Products in this category are coming soon',noRes:'No products found',
 cartEmpty:'Your cart is empty',subtotal:'Subtotal',dFee:'Delivery',total:'Estimated total',how:'How do you want your order?',
@@ -535,6 +550,11 @@ $('#a11yp').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if
 if(store.get('owt-ck','')!=='1')$('#cookie').hidden=false;
 $('#ckOk').onclick=()=>{store.set('owt-ck','1');$('#cookie').hidden=true};
 $('#yr').textContent=new Date().getFullYear();
+(()=>{const c=$('#snow');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const x=c.getContext('2d');let W=0,H=0,F=[];
+ const size=()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  F=Array.from({length:Math.round(W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,w:Math.random()*6}))};
+ const snowRO=new ResizeObserver(size);snowRO.observe(c);
+ const tick=()=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const f of F){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}requestAnimationFrame(tick)};tick()})();
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('header.main').offsetHeight+'px');
 addEventListener('resize',setHH);
 applyLang();setHH();addEventListener('load',setHH);
