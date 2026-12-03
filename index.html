@@ -41,8 +41,9 @@ header.main{background:var(--blk);color:#fff;position:sticky;top:0;z-index:20;bo
 .hb.cart{background:var(--yel);color:#111;border-color:var(--yel);font-weight:700}
 .cnt{background:var(--red);color:#fff;border-radius:999px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
 nav.cats{background:var(--red2)}
-.catrow{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
-.catrow button{flex:none;background:transparent;border:0;color:#fff;padding:10px 14px;min-height:44px;font-weight:500;border-bottom:3px solid transparent}
+.catrow{max-width:1400px;padding-inline:max(1vw,8px);display:flex;gap:0;justify-content:space-between;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.catrow::-webkit-scrollbar{display:none}
+.catrow button{flex:none;background:transparent;border:0;color:#fff;padding:10px clamp(4px,.55vw,8px);min-height:44px;font-weight:500;font-size:clamp(13px,1.05vw,15px);white-space:nowrap;border-bottom:3px solid transparent}
 .catrow button[aria-pressed=true]{color:var(--yel);border-bottom-color:var(--yel)}
 .catrow .deal{color:var(--yel);font-weight:800}
 .subnav{background:var(--soft);border-bottom:1px solid var(--line);font-size:14px}
@@ -241,7 +242,7 @@ termsP:'תקנון האתר',privacy:'מדיניות פרטיות',access:'הצ�
 cookie:'האתר משתמש בעוגיות חיוניות בלבד, לתפעול העגלה. פרטים במדיניות הפרטיות.',gotIt:'הבנתי',added:'נוסף לעגלה ✓',remove:'הסרה',aBig:'הגדלת טקסט',aHc:'ניגודיות גבוהה',shopAddr:'דרך ארץ 57, חריש',pickAt:'כתובת לאיסוף',hrs:'שעות הפתיחה יעודכנו בקרוב',nk:'המוצרים אינם כשרים',ageT:'אישור גיל',ageQ:'מכירת משקאות אלכוהוליים מותרת מגיל 18 בלבד. האם את/ה מעל גיל 18?',ageYes:'כן, אני מעל גיל 18',ageNo:'לא',ageDenied:'לא ניתן להציג את מוצרי האלכוהול. אפשר להמשיך לקנות בשאר הקטגוריות.',age18:'אני מאשר/ת שאני מעל גיל 18',ageErr:'יש לאשר גיל 18 ומעלה',
 waHello:'שלום, אני רוצה להזמין:',waTotal:'סה״כ משוער',waName:'שם',waPhone:'טלפון',waNotes:'הערות'},
 ru:{strip:'Доставка на дом • Самовывоз • Заказ в WhatsApp',search:'Поиск товара...',login:'Вход / Регистрация',cart:'Моя корзина',
-deals:'Акции',meat:'Мясо и птица',deli:'Колбасы и деликатесы',cheese:'Сыры',fish:'Рыба и морепродукты',dairy:'Молочное и яйца',bakery:'Выпечка',ready:'Готовая еда',pantry:'Бакалея и консервы',sweets:'Сладости и снеки',drinks:'Вино и алкоголь',frozen:'Заморозка',all:'Все товары',
+deals:'Акции',meat:'Мясо, птица',deli:'Колбасы',cheese:'Сыры',fish:'Рыба',dairy:'Молочное',bakery:'Выпечка',ready:'Готовая еда',pantry:'Бакалея',sweets:'Сладости',drinks:'Алкоголь',frozen:'Заморозка',all:'Все товары',
 areas:'Зоны доставки',store:'Наш магазин',club:'Клуб покупателей',about:'О нас',contact:'Контакты',
 heroT:'Деликатесы «Мир вкусов»',heroP:'Колбасы, мясо и сыры — свежо и качественно, с доставкой домой или самовывозом.',heroCta:'Все товары',
 tr1:'Свежо и качественно',tr2:'Доставка, самовывоз или WhatsApp',tr3:'Безопасная оплата',
